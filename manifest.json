@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "manifest_version": 1,
+  "id": "io.github.bryarpatch36.jellyfin",
+  "slug": "jellyfin",
+  "name": "Jellyfin",
+  "summary": "Search and inspect your Jellyfin library.",
+  "description": "Lets Lume see what's playing, search your Jellyfin library, list recently added media, and suggest something to watch or listen to.",
+  "version": "1.0.0",
+  "status": "beta",
+  "category": "media",
+  "tags": ["jellyfin", "media", "movies", "tv", "music"],
+  "author": {
+    "name": "Bryar",
+    "url": "https://github.com/bryarpatch36/mcp-jellyfin"
+  },
+  "publisher": {
+    "name": "Lume",
+    "url": "https://pa.bryar.tech",
+    "verified": false
+  },
+  "homepage": "https://github.com/bryarpatch36/mcp-jellyfin",
+  "license": "MIT",
+  "icon": {
+    "sf_symbol": "play.tv.fill",
+    "tint_hex": "#AA5CC3"
+  },
+  "transport": {
+    "kind": "streamable_http",
+    "default_url": "http://mcp-jellyfin:8019",
+    "url_editable": true,
+    "health_path": "/mcp"
+  },
+  "credentials": [
+    {
+      "id": "credential.jellyfin_url",
+      "kind": "jellyfin_url",
+      "label": "Jellyfin server URL",
+      "help": "Base URL for your Jellyfin server (e.g. https://jellyfin.example.com).",
+      "input": { "type": "url", "placeholder": "https://jellyfin.example.com" },
+      "secret": false
+    },
+    {
+      "id": "credential.jellyfin_api_key",
+      "kind": "jellyfin_api_key",
+      "label": "Jellyfin API key",
+      "help": "Create one in Jellyfin Dashboard → API Keys. Sent on every request via the X-Emby-Token header.",
+      "input": { "type": "secure", "placeholder": "Paste API key" },
+      "secret": true
+    },
+    {
+      "id": "credential.jellyfin_user_id",
+      "kind": "jellyfin_user_id",
+      "label": "Jellyfin user id",
+      "help": "Your Jellyfin user id (visible in the URL when viewing your profile, or via /Users/Me with your API key). Library queries are scoped per-user.",
+      "input": { "type": "text", "placeholder": "abcdef0123456789..." },
+      "secret": false
+    }
+  ],
+  "configured_when": {
+    "any_of": [
+      {
+        "all_of": [
+          "credential.jellyfin_url",
+          "credential.jellyfin_api_key",
+          "credential.jellyfin_user_id"
+        ]
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "media.read",
+      "name": "Read Jellyfin library",
+      "description": "Reads active sessions, library catalog, recently added media, and suggestions.",
+      "risk": "low"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "credential.jellyfin_url",
+      "label": "Jellyfin server URL",
+      "required": true,
+      "storage": "server_vault",
+      "risk": "low"
+    },
+    {
+      "id": "credential.jellyfin_api_key",
+      "label": "Jellyfin API key",
+      "required": true,
+      "storage": "server_vault",
+      "risk": "medium"
+    },
+    {
+      "id": "credential.jellyfin_user_id",
+      "label": "Jellyfin user id",
+      "required": true,
+      "storage": "server_vault",
+      "risk": "low"
+    },
+    {
+      "id": "network.remote_mcp",
+      "label": "Connect to Jellyfin MCP server",
+      "required": true,
+      "risk": "low"
+    },
+    {
+      "id": "network.private_api",
+      "label": "Call your Jellyfin server",
+      "required": true,
+      "risk": "medium"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_now_playing",
+      "display_name": "Now playing",
+      "capability": "media.read",
+      "result_renderer": "jellyfin_now_playing"
+    },
+    {
+      "name": "search_library",
+      "display_name": "Search library",
+      "capability": "media.read",
+      "result_renderer": "jellyfin_search_results"
+    },
+    {
+      "name": "recently_added",
+      "display_name": "Recently added",
+      "capability": "media.read",
+      "result_renderer": "jellyfin_media_list"
+    },
+    {
+      "name": "recommend_media",
+      "display_name": "Recommend media",
+      "capability": "media.read",
+      "result_renderer": "jellyfin_media_list"
+    }
+  ],
+  "marketplace": {
+    "source": "marketplace",
+    "verified": false,
+    "manifest_url": "https://raw.githubusercontent.com/bryarpatch36/mcp-jellyfin/main/manifest.json"
+  }
+}

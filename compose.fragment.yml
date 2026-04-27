@@ -1,0 +1,15 @@
+# Drop this service into your PA-iOS docker-compose.yml under `services:`.
+# Per-user Jellyfin credentials ride in via X-PA-Credentials; the JELLYFIN_*
+# env vars are bootstrap-admin fallbacks only.
+
+services:
+  mcp-jellyfin:
+    build: ../mcp-jellyfin
+    container_name: mcp-jellyfin
+    ports:
+      - "8019:8019"
+    environment:
+      - JELLYFIN_URL=${JELLYFIN_URL:-}
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY:-}
+      - JELLYFIN_USER_ID=${JELLYFIN_USER_ID:-}
+    restart: unless-stopped
